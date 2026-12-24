@@ -1,68 +1,68 @@
 # Job Autofill — ATS
 
-Extension de navigateur (Chrome/Edge/Firefox) pour préremplir les formulaires de
-candidature des sites d'emploi et ATS : Greenhouse, Lever, Ashby,
-SmartRecruiters, Workday, Jobvite, Recruitee, Breezy, Teamtailor, Jobleaver et
-tout autre site via l'onglet actif.
+A browser extension (Chrome/Edge/Firefox) that pre-fills job application forms
+on job boards and applicant tracking systems: Greenhouse, Lever, Ashby,
+SmartRecruiters, Workday, Jobvite, Recruitee, Breezy, Teamtailor, Jobleaver and
+any other site through the active tab.
 
-Le profil et les CV restent **stockés localement dans le navigateur**. Aucune
-donnée n'est envoyée à un serveur, aucune télémétrie, aucun compte.
+Your profile and CVs stay **stored locally in the browser**. No data is sent to
+a server, and there is no telemetry or account.
 
-## Fonctionnalités
+## Features
 
-- Profil : prénom, nom, email, téléphone, adresse, ville, code postal, pays,
-  autorisation de travail, parrainage, LinkedIn, GitHub, site, prétentions
-  salariales, disponibilité, langues, lettre de motivation.
-- Plusieurs CV (PDF/DOC/DOCX), choisis dans le popup avant de remplir.
-- Remplissage des champs texte, textarea et `<select>` à partir des attributs
-  `autocomplete`, `name`, `id`, `label`, `aria-label`, `placeholder`, etc.
-- Compatible avec les champs React : utilisation du setter natif de `value`
-  puis événements `input` / `change`.
-- Gestion des iframes (`all_frames: true`) et de l'injection sur un site non
-  listé après clic sur l'extension (`activeTab` + `scripting`).
-- Tentative de jointure automatique du CV via `DataTransfer` sur les
-  `input[type=file]`. Si le widget du site refuse, le reste du formulaire est
-  rempli et le CV peut être joint manuellement.
-- Aucune soumission automatique : l'utilisateur relit et clique sur le bouton
-  d'envoi du site.
+- Profile: first name, last name, email, phone, address, city, postal code,
+  country, work authorization, sponsorship, LinkedIn, GitHub, website, salary
+  expectations, availability, languages and cover letter.
+- Multiple CVs (PDF/DOC/DOCX), selected in the popup before filling.
+- Fills text inputs, textareas and `<select>` elements using `autocomplete`,
+  `name`, `id`, `label`, `aria-label`, `placeholder` and similar attributes.
+- React-compatible: uses the native `value` setter, then dispatches `input` and
+  `change` events.
+- Handles iframes (`all_frames: true`) and injects into unlisted sites after a
+  click on the extension (`activeTab` + `scripting`).
+- Tries to attach the CV automatically through `DataTransfer` on
+  `input[type=file]`. If the site's widget refuses it, the rest of the form is
+  still filled and the CV can be attached manually.
+- Never submits automatically: you review the fields and click the site's
+  submit button yourself.
 
 ## Installation
 
 ### Chrome / Edge
 
-1. Ouvre `chrome://extensions` (ou `edge://extensions`).
-2. Active **Mode développeur**.
-3. **Charger l'extension non empaquetée** → sélectionne le dossier du dépôt.
-4. Épingle l'icône **Job Autofill**.
+1. Open `chrome://extensions` (or `edge://extensions`).
+2. Enable **Developer mode**.
+3. Click **Load unpacked** and select the repository folder.
+4. Pin the **Job Autofill** icon to the toolbar.
 
 ### Firefox
 
-1. Ouvre `about:debugging#/runtime/this-firefox`.
-2. **Charger un module temporaire** → sélectionne `manifest.json`.
-3. Pour une installation permanente, passe par `about:addons` ou une version
-   signée ; en développement, le module temporaire est suffisant.
-4. Ouvre le popup et clique sur **Autoriser les sites ATS** : en Manifest V3,
-   Firefox considère les `host_permissions` comme optionnelles et demande une
-   autorisation explicite. Accepte la demande, puis recharge la page de
-   candidature. Chrome/Edge accordent ces permissions dès l'installation.
+1. Open `about:debugging#/runtime/this-firefox`.
+2. Click **Load Temporary Add-on…** and select `manifest.json`.
+3. For a permanent installation, use `about:addons` or a signed build; for
+   development, the temporary add-on is enough.
+4. Open the popup and click **Allow ATS sites** (labeled « Autoriser les sites
+   ATS »). In Manifest V3, Firefox treats `host_permissions` as optional and
+   asks for an explicit grant. Accept the prompt, then reload the application
+   page. Chrome and Edge grant these permissions at install time.
 
-Le manifest déclare aussi `data_collection_permissions: ["none"]` pour Firefox :
-l'extension ne collecte ni ne transmet aucune donnée.
+The manifest also declares `data_collection_permissions.required = ["none"]`
+for Firefox: the extension collects and transmits no data.
 
-## Utilisation
+## Usage
 
-1. Ouvre les **options** de l'extension (clic droit sur l'icône → Options, ou
-   bouton « Options / profil » du popup).
-2. Renseigne le profil et clique sur **Enregistrer le profil**.
-3. Ajoute un ou plusieurs CV dans la section **CV à joindre**.
-4. Sur une page de candidature, clique sur l'icône de l'extension, choisis le
-   CV, puis **Remplir cette page**.
-5. Relis les champs, réponds aux questions custom et joins le CV manuellement
-   si nécessaire, puis soumets le formulaire sur le site.
+1. Open the extension **options** (right-click the icon → Options, or the
+   **Options / profile** button in the popup).
+2. Fill in the profile and click **Save profile**.
+3. Add one or more CVs in the **CVs to attach** section.
+4. On an application page, click the extension icon, choose the CV, then click
+   **Fill this page**.
+5. Review the fields, answer custom questions, attach the CV manually if
+   needed, and submit the form on the site.
 
-### Importer un profil local
+### Importing a local profile
 
-Le format d'import/export est :
+The import/export format is:
 
 ```json
 {
@@ -70,7 +70,7 @@ Le format d'import/export est :
   "cvs": [
     {
       "id": "cv-general",
-      "label": "CV général",
+      "label": "General CV",
       "name": "cv.pdf",
       "type": "application/pdf",
       "data": "<base64>"
@@ -79,14 +79,14 @@ Le format d'import/export est :
 }
 ```
 
-Un fichier `profile.example.json` est fourni avec des valeurs factices. Pour
-un usage personnel, tu peux garder un fichier `.local/profile.local.json` et
-des copies de CV dans `.local/cv/` : **tout `.local/` est ignoré par Git**, donc
-ces données ne partent pas dans le dépôt public.
+A `profile.example.json` file with placeholder values is included. For personal
+use, keep a `.local/profile.local.json` file and copies of your CVs in
+`.local/cv/`: **the entire `.local/` directory is ignored by Git**, so this
+data is never committed to the public repository.
 
-## Sites et adaptateurs
+## Sites and adapters
 
-Adaptateurs intégrés :
+Built-in adapters:
 
 - `*.greenhouse.io`
 - `*.lever.co`
@@ -96,58 +96,57 @@ Adaptateurs intégrés :
 - `*.jobvite.com`, `*.recruitee.com`, `*.breezy.hr`, `*.teamtailor.com`
 - `*.jobleaver.com`, `*.jobleaver.io`
 
-Sur les autres sites http(s), le popup injecte `content.js` dans l'onglet actif
-après ton clic (permission `activeTab`). Le remplissage repose alors sur le
-matcher générique.
+On other http(s) sites, the popup injects `content.js` into the active tab
+after you click the extension (`activeTab` permission). Filling then relies on
+the generic matcher.
 
-## Limites connues
+## Known limitations
 
-- Les composants custom (dropdowns React/Ashby, dates, questions conditionnelles)
-  ne sont pas toujours reconnus par le matcher générique : les adaptateurs
-  par site sont là pour ça.
-- Workday et certains formulaires multi-pages demandent des adaptations
-  spécifiques ; la V1 remplit les champs standards.
-- L'upload de fichier dépend du widget : le `DataTransfer` fonctionne sur les
-  `input[type=file]` standards ; sinon le CV reste à joindre à la main.
-- La structure DOM des ATS change : il faut tester et maintenir les
-  adaptateurs.
-- Pas de soumission automatique, pas de contournement de CAPTCHA.
+- Custom components (React/Ashby dropdowns, date pickers, conditional
+  questions) are not always recognized by the generic matcher; per-site
+  adapters exist for that.
+- Workday and some multi-page forms need specific adapters; v1 fills the
+  standard fields.
+- File upload depends on the widget: `DataTransfer` works on standard
+  `input[type=file]` elements; otherwise the CV still has to be attached by
+  hand.
+- ATS DOM structures change: adapters need testing and maintenance.
+- No automatic submission and no CAPTCHA bypass.
 
-## Confidentialité et permissions
+## Privacy and permissions
 
-- `storage` / `unlimitedStorage` : profil et CV locaux.
-- `activeTab` + `scripting` : injection du script sur l'onglet actif après
-  clic sur l'extension.
-- `webNavigation` : lister les iframes de l'onglet pour remplir les formulaires
-  embarqués.
-- `host_permissions` : uniquement les domaines ATS listés.
-- Firefox MV3 : ces `host_permissions` sont optionnelles et demandées via le
-  bouton **Autoriser les sites ATS** du popup (`permissions.request`). Chrome
-  et Edge les accordent à l'installation.
-- Aucun code distant, aucune requête réseau de l'extension, aucun analytics.
-  Firefox : `browser_specific_settings.gecko.data_collection_permissions`
-  déclaré à `none`.
+- `storage` / `unlimitedStorage`: local profile and CVs.
+- `activeTab` + `scripting`: inject the content script into the active tab
+  after a click on the extension.
+- `webNavigation`: list the tab's iframes so embedded forms can be filled.
+- `host_permissions`: only the listed ATS domains.
+- Firefox MV3: these `host_permissions` are optional and requested through the
+  **Allow ATS sites** button in the popup (`permissions.request`). Chrome and
+  Edge grant them at install time.
+- No remote code, no network requests from the extension, no analytics.
+  Firefox: `browser_specific_settings.gecko.data_collection_permissions` is
+  declared as `none`.
 
-⚠️ Le fichier d'export JSON contient le profil et les CV (base64) : garde-le
-privé. Les CV ne doivent jamais être commités dans Git ; `.gitignore` exclut
-`.local/`, `*.pdf`, `*.doc`, `*.docx` et `*.local.json`.
+⚠️ The exported JSON file contains your profile and CVs (base64): keep it
+private. Never commit CVs to Git; `.gitignore` excludes `.local/`, `*.pdf`,
+`*.doc`, `*.docx` and `*.local.json`.
 
-## Développement
+## Development
 
-Aucun build. Fichiers :
+No build step. Files:
 
-| Fichier | Rôle |
+| File | Purpose |
 |---|---|
 | `manifest.json` | Manifest V3, permissions, content scripts |
-| `content.js` | Matcher, remplissage React-safe, CV, message `JOB_AUTOFILL_FILL` |
-| `popup.html` / `popup.js` | Choix du CV, bouton Remplir, injection à la demande |
-| `options.html` / `options.js` | Profil, CV, import/export |
-| `profile.example.json` | Exemple sans données personnelles |
-| `icons/` | Logo de l'extension : PNG 16/32/48/128 + générateur PowerShell |
+| `content.js` | Field matcher, React-safe filling, CV attachment, `JOB_AUTOFILL_FILL` message |
+| `popup.html` / `popup.js` | CV selection, Fill button, on-demand injection |
+| `options.html` / `options.js` | Profile, CVs, import/export |
+| `profile.example.json` | Example without personal data |
+| `icons/` | Extension logo: PNG 16/32/48/128 + PowerShell generator |
 
-Après modification : recharger l'extension dans `chrome://extensions` ou
-`about:debugging`, puis recharger la page de candidature.
+After changing files, reload the extension in `chrome://extensions` or
+`about:debugging`, then reload the application page.
 
-## Licence
+## License
 
-MIT — voir `LICENSE`.
+MIT — see `LICENSE`.
