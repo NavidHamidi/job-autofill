@@ -1,0 +1,8 @@
+.local/
+*.local.json
+*.pdf
+*.doc
+*.docx
+.DS_Store
+Thumbs.db
+node_modules/

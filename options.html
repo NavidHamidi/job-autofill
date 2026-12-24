@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Job Autofill — Profil</title>
+  <link rel="icon" href="icons/icon32.png">
+  <style>
+    :root { color-scheme: light dark; --accent: #16a34a; --muted: #667085; --line: #cbd5e1; }
+    * { box-sizing: border-box; }
+    body { font: 14px/1.45 system-ui, -apple-system, Segoe UI, sans-serif; margin: 0; padding: 28px; max-width: 900px; margin-inline: auto; }
+    .head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .head img { width: 40px; height: 40px; border-radius: 10px; }
+    h1 { font-size: 22px; margin: 0 0 3px; }
+    h2 { font-size: 16px; margin: 26px 0 10px; }
+    .sub { color: var(--muted); margin: 0; }
+    .card { border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 620px) { .grid { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 12px; color: var(--muted); margin: 0 0 4px; }
+    input[type="text"], input[type="email"], input[type="url"], textarea, select {
+      width: 100%; padding: 8px 9px; border: 1px solid var(--line); border-radius: 8px;
+      background: Canvas; color: CanvasText; font: inherit;
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    .full { grid-column: 1 / -1; }
+    button { font: inherit; font-weight: 600; padding: 8px 12px; border-radius: 8px; border: 0; cursor: pointer; }
+    .primary { background: var(--accent); color: #fff; }
+    .ghost { background: transparent; border: 1px solid var(--line); color: CanvasText; }
+    .danger { background: transparent; border: 1px solid #ef4444; color: #ef4444; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; margin-top: 10px; }
+    .row > div { flex: 1 1 220px; }
+    #status, #cv-status { color: var(--muted); font-size: 12px; min-height: 18px; margin-top: 8px; white-space: pre-wrap; }
+    ul#cv-list { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 6px; }
+    ul#cv-list li { display: flex; gap: 8px; align-items: center; justify-content: space-between; border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; }
+    .muted { color: var(--muted); font-size: 12px; }
+    .warn { color: #b45309; }
+    a { color: inherit; }
+  </style>
+</head>
+<body>
+  <div class="head">
+    <img src="icons/icon128.png" alt="">
+    <div>
+      <h1>Profil de candidature</h1>
+      <p class="sub">Stocké uniquement dans ce navigateur. Aucune donnée n’est envoyée à un serveur.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="grid">
+      <div><label for="firstName">Prénom</label><input id="firstName" type="text" autocomplete="given-name"></div>
+      <div><label for="lastName">Nom</label><input id="lastName" type="text" autocomplete="family-name"></div>
+      <div><label for="email">Email</label><input id="email" type="email" autocomplete="email"></div>
+      <div><label for="phone">Téléphone</label><input id="phone" type="text" autocomplete="tel"></div>
+      <div class="full"><label for="address">Adresse</label><input id="address" type="text" autocomplete="street-address"></div>
+      <div><label for="city">Ville</label><input id="city" type="text" autocomplete="address-level2"></div>
+      <div><label for="postalCode">Code postal</label><input id="postalCode" type="text" autocomplete="postal-code"></div>
+      <div><label for="country">Pays</label><input id="country" type="text" autocomplete="country-name"></div>
+      <div><label for="workAuthorization">Autorisation de travail</label><input id="workAuthorization" type="text" placeholder="Ex. Oui — UE"></div>
+      <div><label for="sponsorship">Besoin de parrainage</label><input id="sponsorship" type="text" placeholder="Ex. Non"></div>
+      <div><label for="linkedin">LinkedIn</label><input id="linkedin" type="url" placeholder="https://www.linkedin.com/in/…"></div>
+      <div><label for="github">GitHub</label><input id="github" type="url" placeholder="https://github.com/…"></div>
+      <div><label for="website">Site / portfolio</label><input id="website" type="url" placeholder="https://…"></div>
+      <div><label for="salary">Prétentions salariales</label><input id="salary" type="text"></div>
+      <div><label for="availability">Disponibilité</label><input id="availability" type="text"></div>
+      <div><label for="languages">Langues</label><input id="languages" type="text" placeholder="Français, anglais…"></div>
+      <div class="full"><label for="coverLetter">Lettre de motivation (optionnelle)</label><textarea id="coverLetter" placeholder="Texte réutilisable pour les champs « lettre de motivation »."></textarea></div>
+    </div>
+    <div class="row">
+      <button id="save" class="primary" type="button">Enregistrer le profil</button>
+    </div>
+    <div id="status" role="status"></div>
+  </div>
+
+  <h2>CV à joindre</h2>
+  <div class="card">
+    <p class="muted">Les fichiers restent locaux (stockage de l’extension). Un CV par langue/usage ; le popup permet de choisir lequel joindre.</p>
+    <div class="row">
+      <div><label for="cv-file">Fichier PDF/DOC</label><input id="cv-file" type="file" accept=".pdf,.doc,.docx,application/pdf"></div>
+      <div><label for="cv-label">Libellé (ex. CV général, CV intérim)</label><input id="cv-label" type="text" placeholder="CV général"></div>
+      <button id="cv-add" class="primary" type="button">Ajouter</button>
+    </div>
+    <div id="cv-status" role="status"></div>
+    <ul id="cv-list"></ul>
+  </div>
+
+  <h2>Import / export local</h2>
+  <div class="card">
+    <p class="muted">Importer un fichier JSON <code>{ "profile": {...}, "cvs": [...] }</code> (par exemple <code>.local/profile.local.json</code>). L’export contient le profil et les CV : à garder privé.</p>
+    <div class="row">
+      <div><label for="import-file">Fichier JSON</label><input id="import-file" type="file" accept=".json,application/json"></div>
+      <button id="import-btn" class="ghost" type="button">Importer</button>
+      <button id="export-btn" class="ghost" type="button">Exporter</button>
+      <button id="clear-btn" class="danger" type="button">Effacer le profil</button>
+    </div>
+    <div id="import-status" role="status"></div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

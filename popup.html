@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Job Autofill</title>
+  <link rel="icon" href="icons/icon32.png">
+  <style>
+    :root { color-scheme: light dark; --accent: #16a34a; --muted: #667085; }
+    body { font: 14px/1.4 system-ui, -apple-system, Segoe UI, sans-serif; margin: 0; padding: 14px; width: 300px; }
+    .head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .head img { width: 30px; height: 30px; border-radius: 8px; }
+    h1 { font-size: 16px; margin: 0 0 2px; }
+    .sub { color: var(--muted); font-size: 12px; margin: 0; }
+    label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 4px; }
+    select, button { box-sizing: border-box; width: 100%; font: inherit; }
+    select { padding: 7px 8px; border-radius: 8px; border: 1px solid #cbd5e1; background: Canvas; color: CanvasText; }
+    button { padding: 9px 10px; margin-top: 10px; border: 0; border-radius: 8px; cursor: pointer; font-weight: 600; }
+    #fill { background: var(--accent); color: #fff; }
+    #fill:disabled, #perms:disabled { opacity: .55; cursor: not-allowed; }
+    #perms { background: transparent; border: 1px solid #cbd5e1; color: CanvasText; font-weight: 500; }
+    #options { background: transparent; color: var(--muted); font-weight: 500; margin-top: 4px; }
+    #status { min-height: 18px; margin: 10px 0 0; font-size: 12px; color: var(--muted); white-space: pre-wrap; }
+    #profile-state.warn { color: #b45309; }
+  </style>
+</head>
+<body>
+  <div class="head">
+    <img src="icons/icon48.png" alt="">
+    <div>
+      <h1>Job Autofill</h1>
+      <p class="sub">Profil local, aucun envoi de données.</p>
+    </div>
+  </div>
+  <p id="profile-state">Chargement…</p>
+  <label for="cv">CV à joindre</label>
+  <select id="cv"></select>
+  <button id="fill" disabled>Remplir cette page</button>
+  <button id="perms" type="button">Autoriser les sites ATS</button>
+  <button id="options" type="button">Options / profil</button>
+  <p id="status" role="status"></p>
+  <script src="popup.js"></script>
+</body>
+</html>
